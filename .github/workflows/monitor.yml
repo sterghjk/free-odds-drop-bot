@@ -1,0 +1,38 @@
+
+name: Odds Drop Monitor
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "*/5 * * * *"
+
+permissions:
+  contents: read
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Restore odds history
+        uses: actions/cache@v4
+        with:
+          path: odds_history.sqlite3
+          key: odds-history-${{ github.run_id }}
+          restore-keys: odds-history-
+
+      - name: Check odds and send Telegram alerts
+        env:
+          INFSPORTS_API_KEY: ${{ secrets.INFSPORTS_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          DROP_THRESHOLD: "10"
+          MAX_EVENTS_PER_RUN: "13"
+        run: python monitor.py
