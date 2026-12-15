@@ -28,9 +28,9 @@ jobs:
           key: odds-history-${{ github.run_id }}
           restore-keys: odds-history-
 
-      - name: Check odds and send Telegram alerts
+     - name: Check odds and send Telegram alerts
         env:
-          INFSPORTS_API_KEY: ${{ secrets.INFSPORTS_API_KEY }}
+          INFERSPORTS_API_KEY: ${{ secrets.INFERSPORTS_API_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           DROP_THRESHOLD: "10"
